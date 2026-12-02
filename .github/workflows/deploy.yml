@@ -25,6 +25,10 @@ jobs:
         env:
           DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
           JWT_KEY: ${{ secrets.JWT_KEY }}
+          SeedAdmin__Email: ${{ secrets.SEED_ADMIN_EMAIL }}
+          SeedAdmin__Password: ${{ secrets.SEED_ADMIN_PASSWORD }}
+          SeedAdmin__NumeroDoc: ${{ secrets.SEED_ADMIN_NUMERO_DOC }}
+          SeedAdmin__RazonSocial: ${{ secrets.SEED_ADMIN_RAZON_SOCIAL }}
         run: |
           $config = @{
             ConnectionStrings = @{
@@ -45,10 +49,6 @@ jobs:
           SERVER_COMPUTER_NAME: ${{ secrets.SERVER_COMPUTER_NAME }}
           SERVER_USERNAME: ${{ secrets.SERVER_USERNAME }}
           SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
-          SeedAdmin__Email: ${{ secrets.SEED_ADMIN_EMAIL }}
-          SeedAdmin__Password: ${{ secrets.SEED_ADMIN_PASSWORD }}
-          SeedAdmin__NumeroDoc: ${{ secrets.SEED_ADMIN_NUMERO_DOC }}
-          SeedAdmin__RazonSocial: ${{ secrets.SEED_ADMIN_RAZON_SOCIAL }}
         run: |
           $msdeploy = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
           if (-not (Test-Path $msdeploy)) {
