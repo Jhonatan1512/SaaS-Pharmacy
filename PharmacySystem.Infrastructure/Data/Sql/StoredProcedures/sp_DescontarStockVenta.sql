@@ -1,14 +1,4 @@
-USE [PharmacyDb]
-GO
-
-/****** Object:  StoredProcedure [dbo].[sp_DescontarStockVenta]    Script Date: 2/12/2026 10:07:18 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-                CREATE   PROCEDURE [dbo].[sp_DescontarStockVenta]
+ CREATE   PROCEDURE [dbo].[sp_DescontarStockVenta]
                     @InventarioSedeId UNIQUEIDENTIFIER,
                     @SedeId UNIQUEIDENTIFIER,
                     @UsuarioId UNIQUEIDENTIFIER,
@@ -119,5 +109,3 @@ GO
                         @PrecioCostoUnitario, @FechaEmision, @UsuarioId, @ReferenciaDocumento
                     );
                 END;
-GO
-

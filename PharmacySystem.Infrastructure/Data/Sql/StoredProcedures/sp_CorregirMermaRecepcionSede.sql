@@ -1,14 +1,4 @@
-USE [PharmacyDb]
-GO
-
-/****** Object:  StoredProcedure [dbo].[sp_CorregirMermaRecepcionSede]    Script Date: 2/12/2026 10:07:05 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-                CREATE   PROCEDURE [dbo].[sp_CorregirMermaRecepcionSede]
+CREATE   PROCEDURE [dbo].[sp_CorregirMermaRecepcionSede]
                     @InventarioSedeId UNIQUEIDENTIFIER,
                     @SedeUsuarioId UNIQUEIDENTIFIER,
                     @UsuarioId UNIQUEIDENTIFIER,
@@ -87,5 +77,4 @@ GO
                     END
                     COMMIT TRANSACTION;
                 END;
-GO
 

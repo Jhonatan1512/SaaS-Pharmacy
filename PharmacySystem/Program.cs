@@ -187,4 +187,21 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+try
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await dbContext.Database.MigrateAsync();
+    }
+
+    await IdentityDataSeeder.SeedAdminUserAsync(app.Services);
+}
+catch (Exception ex)
+{
+    var errorPath = Path.Combine(app.Environment.ContentRootPath, "startup-error.txt");
+    await File.WriteAllTextAsync(errorPath, ex.ToString());
+    throw;
+}
+
 app.Run();

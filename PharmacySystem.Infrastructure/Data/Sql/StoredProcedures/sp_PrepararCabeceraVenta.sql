@@ -1,14 +1,4 @@
-USE [PharmacyDb]
-GO
-
-/****** Object:  StoredProcedure [dbo].[sp_PrepararCabeceraVenta]    Script Date: 2/12/2026 10:07:48 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-                CREATE   PROCEDURE [dbo].[sp_PrepararCabeceraVenta]
+CREATE   PROCEDURE [dbo].[sp_PrepararCabeceraVenta]
                     @SedeId UNIQUEIDENTIFIER,
                     @UsuarioId UNIQUEIDENTIFIER,
                     @TurnoCajaId UNIQUEIDENTIFIER,
@@ -60,5 +50,3 @@ GO
                     WHERE Id = @SerieId;
                     SET @NumeroOut = RIGHT(REPLICATE('0', 8) + CAST(@NuevoCorrelativo AS VARCHAR(20)), 8);
                 END;
-GO
-

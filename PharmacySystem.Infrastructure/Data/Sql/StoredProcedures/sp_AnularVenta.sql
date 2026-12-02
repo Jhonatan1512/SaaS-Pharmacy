@@ -1,14 +1,4 @@
-USE [PharmacyDb]
-GO
-
-/****** Object:  StoredProcedure [dbo].[sp_AnularVenta]    Script Date: 2/12/2026 10:06:31 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-                CREATE   PROCEDURE [dbo].[sp_AnularVenta]
+CREATE   PROCEDURE [dbo].[sp_AnularVenta]
                     @VentaId UNIQUEIDENTIFIER,
                     @SedeId UNIQUEIDENTIFIER,
                     @UsuarioId UNIQUEIDENTIFIER,
@@ -158,5 +148,4 @@ GO
                     WHERE Id = @VentaId;
                     COMMIT TRANSACTION;
                 END;
-GO
 

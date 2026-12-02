@@ -1,14 +1,4 @@
-USE [PharmacyDb]
-GO
-
-/****** Object:  StoredProcedure [dbo].[sp_DespacharLoteASede]    Script Date: 2/12/2026 10:07:35 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-                CREATE   PROCEDURE [dbo].[sp_DespacharLoteASede]
+CREATE   PROCEDURE [dbo].[sp_DespacharLoteASede]
                     @SedeId UNIQUEIDENTIFIER,
                     @LoteId UNIQUEIDENTIFIER,
                     @CantidadUnidades INT,
@@ -110,5 +100,3 @@ GO
                     );
                     COMMIT TRANSACTION;
                 END;
-GO
-
