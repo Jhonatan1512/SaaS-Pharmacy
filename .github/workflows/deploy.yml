@@ -25,11 +25,16 @@ jobs:
         env:
           DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
           JWT_KEY: ${{ secrets.JWT_KEY }}
-          SeedAdmin__Email: ${{ secrets.SEED_ADMIN_EMAIL }}
-          SeedAdmin__Password: ${{ secrets.SEED_ADMIN_PASSWORD }}
-          SeedAdmin__NumeroDoc: ${{ secrets.SEED_ADMIN_NUMERO_DOC }}
-          SeedAdmin__RazonSocial: ${{ secrets.SEED_ADMIN_RAZON_SOCIAL }}
+          SEED_ADMIN_EMAIL: ${{ secrets.SEED_ADMIN_EMAIL }}
+          SEED_ADMIN_PASSWORD: ${{ secrets.SEED_ADMIN_PASSWORD }}
+          SEED_ADMIN_NUMERO_DOC: ${{ secrets.SEED_ADMIN_NUMERO_DOC }}
+          SEED_ADMIN_RAZON_SOCIAL: ${{ secrets.SEED_ADMIN_RAZON_SOCIAL }}
         run: |
+          if ([string]::IsNullOrWhiteSpace($env:SEED_ADMIN_EMAIL) -or [string]::IsNullOrWhiteSpace($env:SEED_ADMIN_PASSWORD)) {
+            Write-Error "ERROR: Los secretos SEED_ADMIN_EMAIL o SEED_ADMIN_PASSWORD están vacíos en GitHub Secrets."
+            exit 1
+          }
+
           $config = @{
             ConnectionStrings = @{
               DefaultConexion = $env:DB_CONNECTION_STRING
@@ -38,6 +43,12 @@ jobs:
               Key = $env:JWT_KEY
               Issuer = "PharmacySystem2026"
               Audience = "PharmacySystemaUsers"
+            }
+            SeedAdmin = @{
+              Email = $env:SEED_ADMIN_EMAIL
+              Password = $env:SEED_ADMIN_PASSWORD
+              NumeroDoc = $env:SEED_ADMIN_NUMERO_DOC
+              RazonSocial = $env:SEED_ADMIN_RAZON_SOCIAL
             }
           }
           $config | ConvertTo-Json -Depth 3 | Set-Content -Path "./publish/appsettings.Production.json" -Encoding UTF8
