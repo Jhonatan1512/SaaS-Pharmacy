@@ -490,5 +490,6 @@ $RECYCLE.BIN/
 # Archivos de configuración con credenciales
 **/appsettings.json
 **/appsettings.*.json
-
+**/.env
+!**/.env.example
 

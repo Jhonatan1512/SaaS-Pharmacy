@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace PharmacySystem.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class CreatingBD : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -120,6 +120,7 @@ namespace PharmacySystem.Infrastructure.Migrations
                     CodigoLote = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     FechaVencimiento = table.Column<DateTime>(type: "datetime2", nullable: false),
                     PrecioCostoUnitario = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
+                    CantidadInicialUnidades = table.Column<int>(type: "int", nullable: false),
                     FechaCreacion = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -177,7 +178,8 @@ namespace PharmacySystem.Infrastructure.Migrations
                     SedeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ProductoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     StockMinimoUnidades = table.Column<int>(type: "int", nullable: false),
-                    StockDeseadoUnidades = table.Column<int>(type: "int", nullable: false)
+                    StockDeseadoUnidades = table.Column<int>(type: "int", nullable: false),
+                    DiasAnticipacionVencimiento = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -216,6 +218,27 @@ namespace PharmacySystem.Infrastructure.Migrations
                         principalTable: "Sedes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "InventariosAlmacenCentral",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    LoteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    StockFisicoUnidades = table.Column<int>(type: "int", nullable: false),
+                    StockMinimoUnidades = table.Column<int>(type: "int", nullable: false),
+                    FechaUltimaActualizacion = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_InventariosAlmacenCentral", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_InventariosAlmacenCentral_Lotes_LoteId",
+                        column: x => x.LoteId,
+                        principalTable: "Lotes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -314,9 +337,12 @@ namespace PharmacySystem.Infrastructure.Migrations
                     PrecioVentaUnidad = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
                     PrecioVentaBlister = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
                     PrecioVentaCaja = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
+                    CantidadDaniadaAcumulada = table.Column<int>(type: "int", nullable: false),
+                    UltimaCantidadDaniada = table.Column<int>(type: "int", nullable: false),
                     Estado = table.Column<int>(type: "int", nullable: false),
                     FechaRecepcion = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UsuarioRecibeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    UsuarioRecibeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    ObservacionRecepcion = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -350,11 +376,20 @@ namespace PharmacySystem.Infrastructure.Migrations
                     UsuarioSolicitanteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     FechaSolicitud = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Estado = table.Column<int>(type: "int", nullable: false),
-                    Observacion = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    MotivoSolicitud = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FechaLimiteRequerida = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RespuestaAdministrador = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    FechaRespuesta = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UsuarioAprobadorId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_SolicitudesReposicion", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_SolicitudesReposicion_AspNetUsers_UsuarioAprobadorId",
+                        column: x => x.UsuarioAprobadorId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_SolicitudesReposicion_AspNetUsers_UsuarioSolicitanteId",
                         column: x => x.UsuarioSolicitanteId,
@@ -374,12 +409,14 @@ namespace PharmacySystem.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    SedeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    SedeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    EsAlmacenCentral = table.Column<bool>(type: "bit", nullable: false),
                     LoteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     TipoMovimiento = table.Column<int>(type: "int", nullable: false),
                     CantidadUnidades = table.Column<int>(type: "int", nullable: false),
                     StockAnteriorUnidades = table.Column<int>(type: "int", nullable: false),
                     StockNuevoUnidades = table.Column<int>(type: "int", nullable: false),
+                    PrecioCostoUnitario = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
                     Fecha = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UsuarioId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ReferenciaDocumento = table.Column<string>(type: "nvarchar(max)", nullable: true)
@@ -541,7 +578,7 @@ namespace PharmacySystem.Infrastructure.Migrations
                     TipoUnidadVenta = table.Column<int>(type: "int", nullable: false),
                     CantidadVenta = table.Column<int>(type: "int", nullable: false),
                     CantidadUnidadesMinimas = table.Column<int>(type: "int", nullable: false),
-                    TipoAfectacionIgv = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    TipoAfectacionIgv = table.Column<int>(type: "int", nullable: false),
                     PorcentajeIgv = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
                     ValorUnitarioSinIgv = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
                     PrecioUnitarioConIgv = table.Column<decimal>(type: "decimal(18,4)", nullable: false),
@@ -595,16 +632,6 @@ namespace PharmacySystem.Infrastructure.Migrations
                     { new Guid("11111111-1111-1111-1111-111111111111"), "a1b2c3d4-e5f6-7890-abcd-ef1234567890", "Gerente General / Administrador Central del Sistema", "Gerente", "GERENTE" },
                     { new Guid("22222222-2222-2222-2222-222222222222"), "f6e5d4c3-b2a1-0987-dcba-fe0987654321", "Farmacéutico Encargado de Sede", "Farmaceutico", "FARMACEUTICO" }
                 });
-
-            migrationBuilder.InsertData(
-                table: "AspNetUsers",
-                columns: new[] { "Id", "AccessFailedCount", "Activo", "ConcurrencyStamp", "Documento", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NombreCompletoRazonSocial", "NormalizedEmail", "NormalizedUserName", "NumeroDoc", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "SedeId", "TwoFactorEnabled", "UserName" },
-                values: new object[] { new Guid("33333333-3333-3333-3333-333333333333"), 0, true, "c93d22b2-652f-412f-a6e5-39bc0262e3d3", 2, "gerencia@farmacia.com", true, false, null, "Farmacias Perú S.A.C.", "GERENCIA@FARMACIA.COM", "GERENCIA@FARMACIA.COM", "20552103816", "AQAAAAIAAYagAAAAEDm0hwW93zyOXTQImVq1V64e0Ph1M/KZCXTWf0cFShRabOvkSm1Wn9wgeiAbVEGwCQ==", null, false, "d3b07384-d113-40e4-a720-78fbf2fb1873", null, false, "gerencia@farmacia.com" });
-
-            migrationBuilder.InsertData(
-                table: "AspNetUserRoles",
-                columns: new[] { "RoleId", "UserId" },
-                values: new object[] { new Guid("11111111-1111-1111-1111-111111111111"), new Guid("33333333-3333-3333-3333-333333333333") });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -683,14 +710,20 @@ namespace PharmacySystem.Infrastructure.Migrations
                 column: "VentaId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_InventariosAlmacenCentral_LoteId",
+                table: "InventariosAlmacenCentral",
+                column: "LoteId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_InventarioSedes_LoteId",
                 table: "InventarioSedes",
                 column: "LoteId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_InventarioSedes_SedeId",
+                name: "IX_InventarioSedes_SedeId_LoteId",
                 table: "InventarioSedes",
-                column: "SedeId");
+                columns: new[] { "SedeId", "LoteId" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_InventarioSedes_UsuarioRecibeId",
@@ -703,9 +736,10 @@ namespace PharmacySystem.Infrastructure.Migrations
                 column: "CodigoLote");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Lotes_ProductoId",
+                name: "IX_Lotes_ProductoId_CodigoLote",
                 table: "Lotes",
-                column: "ProductoId");
+                columns: new[] { "ProductoId", "CodigoLote" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_PagosVenta_VentaId",
@@ -723,9 +757,10 @@ namespace PharmacySystem.Infrastructure.Migrations
                 column: "ProductoId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ProductosSedeConfig_SedeId",
+                name: "IX_ProductosSedeConfig_SedeId_ProductoId",
                 table: "ProductosSedeConfig",
-                column: "SedeId");
+                columns: new[] { "SedeId", "ProductoId" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_SeriesComprobantes_Sede_Tipo_Serie",
@@ -737,6 +772,11 @@ namespace PharmacySystem.Infrastructure.Migrations
                 name: "IX_SolicitudesReposicion_SedeSolicitanteId",
                 table: "SolicitudesReposicion",
                 column: "SedeSolicitanteId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SolicitudesReposicion_UsuarioAprobadorId",
+                table: "SolicitudesReposicion",
+                column: "UsuarioAprobadorId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SolicitudesReposicion_UsuarioSolicitanteId",
@@ -812,6 +852,9 @@ namespace PharmacySystem.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "DetallesVenta");
+
+            migrationBuilder.DropTable(
+                name: "InventariosAlmacenCentral");
 
             migrationBuilder.DropTable(
                 name: "PagosVenta");

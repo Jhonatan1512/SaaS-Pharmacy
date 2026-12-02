@@ -104,13 +104,6 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = new Guid("33333333-3333-3333-3333-333333333333"),
-                            RoleId = new Guid("11111111-1111-1111-1111-111111111111")
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -851,28 +844,6 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.HasIndex("SedeId");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
-                            AccessFailedCount = 0,
-                            Activo = true,
-                            ConcurrencyStamp = "c93d22b2-652f-412f-a6e5-39bc0262e3d3",
-                            Documento = 2,
-                            Email = "gerencia@farmacia.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            NombreCompletoRazonSocial = "Farmacias Perú S.A.C.",
-                            NormalizedEmail = "GERENCIA@FARMACIA.COM",
-                            NormalizedUserName = "GERENCIA@FARMACIA.COM",
-                            NumeroDoc = "20552103816",
-                            PasswordHash = "AQAAAAIAAYagAAAAENA4JxtzX/NjSmRSbQe8H0pk3kxrXBHFlxZ5zga2skVYna2kPlFZ48qEvsIVYB1ZIQ==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "d3b07384-d113-40e4-a720-78fbf2fb1873",
-                            TwoFactorEnabled = false,
-                            UserName = "gerencia@farmacia.com"
-                        });
                 });
 
             modelBuilder.Entity("PharmacySystem.Domain.Entities.Venta", b =>

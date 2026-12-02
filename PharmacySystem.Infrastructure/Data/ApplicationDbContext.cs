@@ -144,7 +144,6 @@ namespace PharmacySystem.Infrastructure.Data
         {
             var roleGerenteId = Guid.Parse("11111111-1111-1111-1111-111111111111");
             var roleFarmaceuticoId = Guid.Parse("22222222-2222-2222-2222-222222222222");
-            var gerenteUserId = Guid.Parse("33333333-3333-3333-3333-333333333333");
 
             builder.Entity<Role>().HasData(
                 new Role
@@ -164,36 +163,6 @@ namespace PharmacySystem.Infrastructure.Data
                     Descripcion = "Farmacéutico Encargado de Sede"
                 }
             );
-
-            var gerenteUser = new Usuario
-            {
-                Id = gerenteUserId,
-                UserName = "gerencia@farmacia.com",
-                NormalizedUserName = "GERENCIA@FARMACIA.COM",
-                Email = "gerencia@farmacia.com",
-                NormalizedEmail = "GERENCIA@FARMACIA.COM",
-                EmailConfirmed = true,
-                Documento = TipoDocumento.RUC,
-                NumeroDoc = "20552103816",
-                NombreCompletoRazonSocial = "Farmacias Perú S.A.C.",
-                SedeId = null, 
-                Activo = true,
-                SecurityStamp = "d3b07384-d113-40e4-a720-78fbf2fb1873",
-                ConcurrencyStamp = "c93d22b2-652f-412f-a6e5-39bc0262e3d3"
-            };
-
-            var passwordHasher = new PasswordHasher<Usuario>();
-            gerenteUser.PasswordHash = passwordHasher.HashPassword(gerenteUser, "Gerente123*");
-
-            // Insertar Usuario Gerente
-            builder.Entity<Usuario>().HasData(gerenteUser);
-
-            // Asignar el Rol "Gerente" a la cuenta del Gerente
-            builder.Entity<IdentityUserRole<Guid>>().HasData(new IdentityUserRole<Guid>
-            {
-                RoleId = roleGerenteId,
-                UserId = gerenteUserId
-            });
         }
     }
 }

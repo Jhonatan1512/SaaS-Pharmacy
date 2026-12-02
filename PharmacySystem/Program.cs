@@ -16,6 +16,9 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using PharmacySystem.Application.Mappings;
 using PharmacySystem.Application.Services.Ventas;
+using DotNetEnv;
+
+Env.TraversePath().NoClobber().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -162,6 +165,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 var app = builder.Build();
 
+await IdentityDataSeeder.SeedAdminUserAsync(app.Services);
+
 app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure the HTTP request pipeline. Desarrollo
@@ -181,11 +186,5 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
-using (var scope = app.Services.CreateScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    dbContext.Database.Migrate();
-}
 
 app.Run();

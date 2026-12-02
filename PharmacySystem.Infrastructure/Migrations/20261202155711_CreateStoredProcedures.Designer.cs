@@ -12,8 +12,8 @@ using PharmacySystem.Infrastructure.Data;
 namespace PharmacySystem.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261118150148_SPDescuentoStock")]
-    partial class SPDescuentoStock
+    [Migration("20261202155711_CreateStoredProcedures")]
+    partial class CreateStoredProcedures
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -107,13 +107,6 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            UserId = new Guid("33333333-3333-3333-3333-333333333333"),
-                            RoleId = new Guid("11111111-1111-1111-1111-111111111111")
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
@@ -245,6 +238,33 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.ToTable("DetallesVenta");
                 });
 
+            modelBuilder.Entity("PharmacySystem.Domain.Entities.InventarioAlmacenCentral", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("FechaUltimaActualizacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LoteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("StockFisicoUnidades")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StockMinimoUnidades")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoteId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_InventariosAlmacenCentral_LoteId");
+
+                    b.ToTable("InventariosAlmacenCentral");
+                });
+
             modelBuilder.Entity("PharmacySystem.Domain.Entities.InventarioSede", b =>
                 {
                     b.Property<Guid>("Id")
@@ -304,6 +324,9 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("CantidadInicialUnidades")
+                        .HasColumnType("int");
 
                     b.Property<string>("CodigoLote")
                         .IsRequired()
@@ -430,6 +453,9 @@ namespace PharmacySystem.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("DiasAnticipacionVencimiento")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("ProductoId")
                         .HasColumnType("uniqueidentifier");
 
@@ -446,7 +472,8 @@ namespace PharmacySystem.Infrastructure.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.HasIndex("SedeId");
+                    b.HasIndex("SedeId", "ProductoId")
+                        .IsUnique();
 
                     b.ToTable("ProductosSedeConfig");
                 });
@@ -585,13 +612,26 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.Property<int>("Estado")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("FechaLimiteRequerida")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaRespuesta")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("FechaSolicitud")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Observacion")
+                    b.Property<string>("MotivoSolicitud")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RespuestaAdministrador")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("SedeSolicitanteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("UsuarioAprobadorId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("UsuarioSolicitanteId")
@@ -600,6 +640,8 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("SedeSolicitanteId");
+
+                    b.HasIndex("UsuarioAprobadorId");
 
                     b.HasIndex("UsuarioSolicitanteId");
 
@@ -615,16 +657,22 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.Property<int>("CantidadUnidades")
                         .HasColumnType("int");
 
+                    b.Property<bool>("EsAlmacenCentral")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("LoteId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal>("PrecioCostoUnitario")
+                        .HasColumnType("decimal(18,4)");
+
                     b.Property<string>("ReferenciaDocumento")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("SedeId")
+                    b.Property<Guid?>("SedeId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("StockAnteriorUnidades")
@@ -799,28 +847,6 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.HasIndex("SedeId");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
-                            AccessFailedCount = 0,
-                            Activo = true,
-                            ConcurrencyStamp = "c93d22b2-652f-412f-a6e5-39bc0262e3d3",
-                            Documento = 2,
-                            Email = "gerencia@farmacia.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            NombreCompletoRazonSocial = "Farmacias Perú S.A.C.",
-                            NormalizedEmail = "GERENCIA@FARMACIA.COM",
-                            NormalizedUserName = "GERENCIA@FARMACIA.COM",
-                            NumeroDoc = "20552103816",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHBOG4SMi9wY/5M2In4J37FvkER/JZAwkRMZrO3VOcENe+V6VXivW8gO2zwqSt/zpw==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "d3b07384-d113-40e4-a720-78fbf2fb1873",
-                            TwoFactorEnabled = false,
-                            UserName = "gerencia@farmacia.com"
-                        });
                 });
 
             modelBuilder.Entity("PharmacySystem.Domain.Entities.Venta", b =>
@@ -1005,6 +1031,17 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.Navigation("Venta");
                 });
 
+            modelBuilder.Entity("PharmacySystem.Domain.Entities.InventarioAlmacenCentral", b =>
+                {
+                    b.HasOne("PharmacySystem.Domain.Entities.Lote", "Lote")
+                        .WithOne("InventarioAlmacenCentral")
+                        .HasForeignKey("PharmacySystem.Domain.Entities.InventarioAlmacenCentral", "LoteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Lote");
+                });
+
             modelBuilder.Entity("PharmacySystem.Domain.Entities.InventarioSede", b =>
                 {
                     b.HasOne("PharmacySystem.Domain.Entities.Lote", "Lote")
@@ -1091,6 +1128,10 @@ namespace PharmacySystem.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("PharmacySystem.Domain.Entities.Usuario", "UsuarioAprobador")
+                        .WithMany()
+                        .HasForeignKey("UsuarioAprobadorId");
+
                     b.HasOne("PharmacySystem.Domain.Entities.Usuario", "UsuarioSolicitante")
                         .WithMany()
                         .HasForeignKey("UsuarioSolicitanteId")
@@ -1098,6 +1139,8 @@ namespace PharmacySystem.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("SedeSolicitante");
+
+                    b.Navigation("UsuarioAprobador");
 
                     b.Navigation("UsuarioSolicitante");
                 });
@@ -1113,8 +1156,7 @@ namespace PharmacySystem.Infrastructure.Migrations
                     b.HasOne("PharmacySystem.Domain.Entities.Sede", "Sede")
                         .WithMany()
                         .HasForeignKey("SedeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("PharmacySystem.Domain.Entities.Usuario", "Usuario")
                         .WithMany()
@@ -1193,6 +1235,8 @@ namespace PharmacySystem.Infrastructure.Migrations
 
             modelBuilder.Entity("PharmacySystem.Domain.Entities.Lote", b =>
                 {
+                    b.Navigation("InventarioAlmacenCentral");
+
                     b.Navigation("InventariosSede");
                 });
 

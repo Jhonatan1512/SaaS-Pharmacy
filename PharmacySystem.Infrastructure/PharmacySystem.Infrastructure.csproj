@@ -22,4 +22,8 @@
     <ProjectReference Include="..\PharmacySystem.Domain\PharmacySystem.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+	  <EmbeddedResource Include="Data\Sql\StoredProcedures\*.sql" />
+  </ItemGroup>
+
 </Project>
