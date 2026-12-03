@@ -174,6 +174,22 @@ try
             connectionString,
             sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
+    // configuración de CORS
+    
+    var rawOrigins = builder.Configuration["Cors:AllowedOrigins"] ?? "http://localhost:4200";
+    var allowedOrigins = rawOrigins
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("AllowAngularFrontend", policy =>
+        {
+            policy.WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+    });
+
     var app = builder.Build();
 
     // 2. Migraciones y Seeder ANTES de levantar el pipeline HTTP
@@ -192,6 +208,8 @@ try
     app.UseSwaggerUI();
 
     app.UseHttpsRedirection();
+
+    app.UseCors("AllowAngularFrontend");
 
     app.UseAuthentication();
     app.UseAuthorization();
