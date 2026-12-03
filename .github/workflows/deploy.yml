@@ -29,6 +29,7 @@ jobs:
           SEED_ADMIN_PASSWORD: ${{ secrets.SEED_ADMIN_PASSWORD }}
           SEED_ADMIN_NUMERO_DOC: ${{ secrets.SEED_ADMIN_NUMERO_DOC }}
           SEED_ADMIN_RAZON_SOCIAL: ${{ secrets.SEED_ADMIN_RAZON_SOCIAL }}
+          CORS_ALLOWED_ORIGINS: ${{ secrets.CORS_ALLOWED_ORIGINS }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:SEED_ADMIN_EMAIL) -or [string]::IsNullOrWhiteSpace($env:SEED_ADMIN_PASSWORD)) {
             Write-Error "ERROR: Los secretos SEED_ADMIN_EMAIL o SEED_ADMIN_PASSWORD están vacíos en GitHub Secrets."
