@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Caching.Memory;
 using PharmacySystem.Application.DTOs;
 using PharmacySystem.Application.Interfaces;
 using PharmacySystem.Domain.Entities;
@@ -16,14 +17,16 @@ namespace PharmacySystem.Application.Services
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly ITokenBlackListService _tokenBlackListService;
         private readonly ITokenService _tokenService;
+        private readonly IMemoryCache _cache;
 
         public AuthService(UserManager<Usuario> userManager, IUsuarioRepository usuarioRepository, 
-            ITokenBlackListService tokenBlackListService, ITokenService tokenService)
+            ITokenBlackListService tokenBlackListService, ITokenService tokenService, IMemoryCache cache)
         {
             _userManager = userManager;
             _usuarioRepository = usuarioRepository;
             _tokenBlackListService = tokenBlackListService;
             _tokenService = tokenService;
+            _cache = cache;
         }
         public async Task<string> AuthenticateAsync(LoginDto dto)
         {
@@ -68,6 +71,22 @@ namespace PharmacySystem.Application.Services
             }
 
             return _tokenService.GenerarToken(user, roles, nameToken, sedeId!, sedeNombre);
+        }
+
+        public void RevokeToken(string jti, DateTimeOffset expiration)
+        {
+            if (string.IsNullOrWhiteSpace(jti)) return;
+
+            if (expiration > DateTimeOffset.UtcNow)
+            {
+                _cache.Set($"revoked_jti:{jti}", true, expiration);
+            }
+        }
+
+        public bool IsTokenRevoked(string jti)
+        {
+            if (string.IsNullOrWhiteSpace(jti)) return false;
+            return _cache.TryGetValue($"revoked_jti:{jti}", out _);
         }
     }
 }

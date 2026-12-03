@@ -10,5 +10,7 @@ namespace PharmacySystem.Application.Interfaces
     public interface IAuthService
     {
         Task<string> AuthenticateAsync(LoginDto dto);
+        void RevokeToken(string jti, DateTimeOffset expiration);
+        bool IsTokenRevoked(string jti);
     }
 }
