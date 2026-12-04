@@ -175,10 +175,17 @@ try
             sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
     // configuración de CORS
-    
-    var rawOrigins = builder.Configuration["Cors:AllowedOrigins"] ?? "http://localhost:4200";
+    var rawOrigins = builder.Configuration["Cors:AllowedOrigins"];
+
+    if (string.IsNullOrWhiteSpace(rawOrigins))
+    {
+        rawOrigins = "http://localhost:4200,https://web-pharmacy-sand.vercel.app";
+    }
+
     var allowedOrigins = rawOrigins
-        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Select(origin => origin.TrimEnd('/'))
+        .ToArray();
 
     builder.Services.AddCors(options =>
     {
