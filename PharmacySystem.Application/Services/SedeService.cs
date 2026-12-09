@@ -69,5 +69,12 @@ namespace PharmacySystem.Application.Services
             await _sedeRepository.ActualizarSedeAsync(sedeExiste);
             return sedeExiste.Activa;
         }
+
+        public async Task<IEnumerable<ObtenerSedeDto>> ObtenerSedesActivasAsync()
+        {
+            var datosDto = await _sedeRepository.GetSedesActivasAsync();
+            var result = datosDto.Adapt<List<ObtenerSedeDto>>();
+            return result;
+        }
     }
 }

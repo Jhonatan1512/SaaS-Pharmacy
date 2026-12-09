@@ -56,5 +56,13 @@ namespace PharmacySystem.Api.Controllers
             var result = await _sedeService.ActualizarEstadoAsync(id);
             return Ok(new { message = "Estado modificado", nuevoEstado =  result});
         }
+
+        [HttpGet("sedes-activas")]
+        [Authorize(Roles = "Gerente")]
+        public async Task<IActionResult> SedesActivas()
+        {
+            var result = await _sedeService.ObtenerSedesActivasAsync();
+            return Ok(result);
+        }
     }
 }

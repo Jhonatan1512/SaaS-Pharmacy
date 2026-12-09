@@ -32,6 +32,14 @@ namespace PharmacySystem.Infrastructure.Repositories
             return await _context.Sedes.ToListAsync();
         }
 
+        public async Task<IEnumerable<Sede>> GetSedesActivasAsync()
+        {
+            return await _context.Sedes
+                .AsNoTracking()
+                .Where(s => s.Activa)
+                .ToListAsync();
+        }
+
         public async Task<Sede?> ObtenerSedeIdAsync(Guid Id)
         {
             return await _context.Sedes

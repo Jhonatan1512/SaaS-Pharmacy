@@ -32,24 +32,24 @@ namespace PharmacySystem.Api.Controllers
             return Ok(result);
         }
 
-        [Authorize(Roles = "Gerente")]
         [HttpPatch("actualizar-datos/{id}")]
+        [Authorize(Roles = "Gerente")]
         public async Task<IActionResult> ActualizarUsuario(Guid id, ActualizarUsuarioDto dto)
         {
             await _userService.ActualizarUsuarioAsync(id, dto);
             return Ok(new { message = "Datos del usuario actualizado" });
         }
 
-        [Authorize(Roles = "Gerente")]
         [HttpPatch("restablecer-password/{id}")]
+        [Authorize(Roles = "Gerente")]
         public async Task<IActionResult> RestablecerPassword(Guid id, RestablecerPasswordDto dto)
         {
             await _userService.ReestablecerPasswordAsync(id, dto);
             return Ok(new { message = "Se ha modificado la password"});
         }
 
-        [Authorize(Roles = "Gerente")]
         [HttpPatch("actualiza-estado-user/{id}")]
+        [Authorize(Roles = "Gerente")]
         public async Task<IActionResult> ActualizarEstadoUsuario(Guid id)
         {
             await _userService.ActualizarEstadoUsuarioAsync(id);
