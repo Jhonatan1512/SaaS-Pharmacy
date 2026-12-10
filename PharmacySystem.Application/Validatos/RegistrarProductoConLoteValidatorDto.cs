@@ -41,7 +41,7 @@ namespace PharmacySystem.Application.Validatos
                 .GreaterThan(0).WithMessage("Las unidades por caja deben ser mayores a 0.");
 
             RuleFor(x => x.UnidadesPorBlister)
-                .GreaterThanOrEqualTo(0).WithMessage("Las unidades por blíster deben ser menores a 0.")
+                .GreaterThanOrEqualTo(0).WithMessage("Las unidades por blíster no deben ser menores a 0.")
                 .LessThanOrEqualTo(x => x.UnidadesPorCaja)
                 .WithMessage("Las unidades por blíster no pueden superar las unidades por caja.");
 

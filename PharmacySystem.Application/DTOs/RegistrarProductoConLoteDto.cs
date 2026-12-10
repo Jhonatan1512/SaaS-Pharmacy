@@ -19,7 +19,7 @@ namespace PharmacySystem.Application.DTOs
         public string TipoAfectacionIgvDefault { get; set; } = "10";
 
         public int UnidadesPorCaja { get; set; } = 1;
-        public int UnidadesPorBlister { get; set; } = 1;
+        public int UnidadesPorBlister { get; set; } = 0;
 
         public decimal PrecioCaja { get; set; }
         public decimal PrecioBlister { get; set; }
