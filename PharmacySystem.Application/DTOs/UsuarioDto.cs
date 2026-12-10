@@ -12,7 +12,7 @@ namespace PharmacySystem.Application.DTOs
     {
         public string Email { get; set; } = string.Empty;
         public TipoDocumento TipoDocumento { get; set; }
-        public string NumeroDocumento { get; set; } = string.Empty;
+        public string NumeroDoc { get; set; } = string.Empty;
         public string NombreCompletoRazonSocial { get; set; } = string.Empty;
         public Guid? SedeId { get; set; }
         public string Rol { get; set; } = string.Empty;
@@ -22,7 +22,7 @@ namespace PharmacySystem.Application.DTOs
     {
         public string? Email { get; set; } 
         public TipoDocumento? TipoDocumento { get; set; }
-        public string? NumeroDocumento { get; set; } 
+        public string? NumeroDoc { get; set; } 
         public string? NombreCompletoRazonSocial { get; set; } 
         public Guid? SedeId { get; set; }
     }

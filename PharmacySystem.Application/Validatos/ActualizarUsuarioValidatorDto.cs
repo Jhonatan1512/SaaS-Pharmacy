@@ -13,21 +13,21 @@ namespace PharmacySystem.Application.Validatos
     {
         public ActualizarUsuarioValidatorDto()
         {
-            When(c => c.NumeroDocumento != null, () =>
+            When(c => c.NumeroDoc != null, () =>
             {
-                RuleFor(c => c.NumeroDocumento)
+                RuleFor(c => c.NumeroDoc)
                     .NotEmpty().WithMessage("El número de documento no puede estar vacío")
                     .Matches(@"^[0-9]+$").WithMessage("El número de documento debe contener solo dígitos numéricos");
 
                 When(u => u.TipoDocumento == TipoDocumento.DNI, () =>
                 {
-                    RuleFor(u => u.NumeroDocumento)
+                    RuleFor(u => u.NumeroDoc)
                         .Length(8).WithMessage("El DNI debe tener exactamente 8 dígitos");
                 });
 
                 When(u => u.TipoDocumento == TipoDocumento.RUC, () =>
                 {
-                    RuleFor(u => u.NumeroDocumento)
+                    RuleFor(u => u.NumeroDoc)
                         .Length(11).WithMessage("El RUC debe tener exactamente 11 dígitos");
                 });
             });

@@ -36,8 +36,8 @@ namespace PharmacySystem.Application.Services
 
         public async Task CrearUsuarioAsync(UsuarioDto usuario)
         {
-            await _credencialesFermaceutico.ValidarRegistrosDuplicados(usuario.Email, usuario.NumeroDocumento, usuario.NumeroDocumento);
-            var passwordGenerada = GenerarPassword(usuario.NumeroDocumento); 
+            await _credencialesFermaceutico.ValidarRegistrosDuplicados(usuario.Email, usuario.NumeroDoc, usuario.NumeroDoc);
+            var passwordGenerada = GenerarPassword(usuario.NumeroDoc); 
             var identityuserId = await _identityUserService.CrearCuentaAsync(usuario, passwordGenerada);
             var rolAsignar = string.IsNullOrEmpty(usuario.Rol) ? "Farmaceutico" : usuario.Rol;
             await _identityUserService.AsignarRoleAsync(identityuserId, rolAsignar);            
@@ -64,8 +64,8 @@ namespace PharmacySystem.Application.Services
                 ?? throw new KeyNotFoundException("El usuario no existe.");
 
             var tipoDocFinal = dto.TipoDocumento ?? usuario.Documento;
-            var numDocFinal = !string.IsNullOrWhiteSpace(dto.NumeroDocumento)
-                ? dto.NumeroDocumento.Trim()
+            var numDocFinal = !string.IsNullOrWhiteSpace(dto.NumeroDoc)
+                ? dto.NumeroDoc.Trim()
                 : usuario.NumeroDoc;
 
             bool cambioDocumento = tipoDocFinal != usuario.Documento || numDocFinal != usuario.NumeroDoc;

@@ -62,7 +62,7 @@ namespace PharmacySystem.Application.Services
                 EmailConfirmed = true,
 
                 Documento = dto.TipoDocumento,
-                NumeroDoc = dto.NumeroDocumento,
+                NumeroDoc = dto.NumeroDoc,
                 NombreCompletoRazonSocial = dto.NombreCompletoRazonSocial,
                 SedeId = dto.SedeId,
             };

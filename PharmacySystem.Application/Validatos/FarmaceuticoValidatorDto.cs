@@ -20,19 +20,19 @@ namespace PharmacySystem.Application.Validatos
                 .NotEmpty().WithMessage("El email es obligatorio")
                 .EmailAddress().WithMessage("El formato del email no es válido");
 
-            RuleFor(u => u.NumeroDocumento)
+            RuleFor(u => u.NumeroDoc)
                 .NotEmpty().WithMessage("El número de documento es obligatorio")
                 .Matches(@"^[0-9]+$").WithMessage("El número de documento debe contener solo dígitos numéricos");
 
             When(u => u.TipoDocumento == TipoDocumento.DNI, () =>
             {
-                RuleFor(u => u.NumeroDocumento)
+                RuleFor(u => u.NumeroDoc)
                     .Length(8).WithMessage("El DNI debe tener exactamente 8 dígitos");
             });
 
             When(u => u.TipoDocumento == TipoDocumento.RUC, () =>
             {
-                RuleFor(u => u.NumeroDocumento)
+                RuleFor(u => u.NumeroDoc)
                     .Length(11).WithMessage("El RUC debe tener exactamente 11 dígitos");
             });
         }
