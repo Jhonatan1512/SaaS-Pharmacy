@@ -42,6 +42,6 @@ namespace PharmacySystem.Application.DTOs
         public string NombreCompletoRazonSocial { get; set; } = string.Empty;
         public string? SedeNombre { get; set; } = string.Empty;
         public string Rol { get; set; } = string.Empty; 
-        public string Activo { get; set; } = string.Empty;
+        public bool Activo { get; set; } 
     }
 }
