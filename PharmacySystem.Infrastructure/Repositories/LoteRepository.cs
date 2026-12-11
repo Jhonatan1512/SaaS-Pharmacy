@@ -48,7 +48,10 @@ namespace PharmacySystem.Infrastructure.Repositories
 
         public async Task<IEnumerable<Lote>> ObtenerLotesAsync()
         {
-            return await _context.Lotes.ToListAsync();
+            return await _context.Lotes
+                .AsNoTracking()
+                .Include(l => l.Producto)
+                .ToListAsync();
         }
     }
 }

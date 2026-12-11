@@ -97,6 +97,8 @@ namespace PharmacySystem.Application.Mappings
                     : (src.EsAlmacenCentral ? "Almacén Central" : string.Empty))
                 .Map(dest => dest.CodigoLote, src => src.Lote.CodigoLote);
 
+            TypeAdapterConfig<Lote, GetLoteDto>.NewConfig()
+                .Map(dest => dest.NombreProducto, src => src.Producto.NombreComercial);
         }
     }
 }

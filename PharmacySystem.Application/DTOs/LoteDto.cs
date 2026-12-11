@@ -10,6 +10,7 @@ namespace PharmacySystem.Application.DTOs
     {
         public Guid Id { get; set; }
         public Guid ProductoId { get; set; }
+        public string NombreProducto { get; set; } = string.Empty;
         public string CodigoLote { get; set; } = string.Empty;
         public DateTime FechaVencimiento { get; set; }
         public decimal PrecioCostoUnitario { get; set; }
