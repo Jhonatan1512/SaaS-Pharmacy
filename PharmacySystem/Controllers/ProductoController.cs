@@ -16,6 +16,14 @@ namespace PharmacySystem.Api.Controllers
             _productoService = productoService;
         }
 
+        [HttpGet("ver-detalle/{id}")]
+        [Authorize(Roles = "Gerente")]
+        public async Task<IActionResult> ObtenerProductoId(Guid id)
+        {
+            var result = await _productoService.ObtenerPorIdAsync(id);
+            return Ok(result);
+        }
+
         [HttpGet("lista-producto")]
         [Authorize(Roles = "Gerente")]
         public async Task<IActionResult> ObtenerProductos()

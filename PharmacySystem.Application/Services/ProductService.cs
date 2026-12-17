@@ -54,6 +54,13 @@ namespace PharmacySystem.Application.Services
             await _productoRepository.ActualizarProductoAsync(productoExiste);
         }
 
+        public async Task<GetProductosDto?> ObtenerPorIdAsync(Guid id)
+        {
+            var datosBD = await _productoRepository.ObtenerPorIdAsync(id);
+            var result = datosBD.Adapt<GetProductosDto?>();
+            return result;
+        }
+
         public async Task<IEnumerable<GetProductosDto>> ObtenerProductosAsync()
         {
             var datosDto = await _productoRepository.GetAllProductsAsync();

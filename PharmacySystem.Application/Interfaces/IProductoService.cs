@@ -12,5 +12,6 @@ namespace PharmacySystem.Application.Interfaces
         Task<IEnumerable<GetProductosDto>> ObtenerProductosAsync();
         Task ActualizarProductoAsync(Guid id, ActualizarProductoDto dto);
         Task ActualizarEstadoProductoAsync(Guid id);
+        Task<GetProductosDto?> ObtenerPorIdAsync(Guid id);
     }
 }
