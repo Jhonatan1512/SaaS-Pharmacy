@@ -14,8 +14,11 @@ namespace PharmacySystem.Application.DTOs
         public DateTime FechaVencimiento { get; set; }
         public Guid ProductoId { get; set; }
         public string NombreComercial { get; set; } = string.Empty;
-        public string CodigoBarras {  get; set; } = string.Empty;
+        public string CodigoBarras { get; set; } = string.Empty;
         public int StockFisicoUnidades { get; set; }
+        public decimal PrecioVentaUnidad { get; set; }
+        public decimal PrecioVentaBlister {  get; set; }
+        public decimal PrecioVentaCaja { get; set; }
     }
 
     public class InventarioDetalleAlmacenCentralDto
