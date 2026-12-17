@@ -77,7 +77,10 @@ namespace PharmacySystem.Application.Mappings
                 .Map(dest => dest.FechaVencimiento, src => src.Lote.FechaVencimiento)
                 .Map(dest => dest.ProductoId, src => src.Lote.Producto.Id)
                 .Map(dest => dest.NombreComercial, src => src.Lote.Producto.NombreComercial)
-                .Map(dest => dest.CodigoBarras, src => src.Lote.Producto.CodigoBarras);
+                .Map(dest => dest.CodigoBarras, src => src.Lote.Producto.CodigoBarras)
+                .Map(dest => dest.PrecioVentaUnidad, src => src.Lote.Producto.PrecioUnidad)
+                .Map(dest => dest.PrecioVentaBlister, src => src.Lote.Producto.PrecioBlister)
+                .Map(dest => dest.PrecioVentaCaja, src => src.Lote.Producto.PrecioCaja);
 
             TypeAdapterConfig<Producto, ProductoDetalleDto>.NewConfig()
                 .Map(dest => dest.EsPsicotropico, src => src.EsPsicotropico ? "Sí" : "No")
