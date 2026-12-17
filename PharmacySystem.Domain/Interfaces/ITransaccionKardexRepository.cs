@@ -12,6 +12,8 @@ namespace PharmacySystem.Domain.Interfaces
     {
         Task AgregarAsync(TransaccionKardex transaccion);
         Task<List<TransaccionKardex>> ObtenerRegistrosKardexAsync();
+        Task<bool> TieneMovimientosPosterioresAlIngresoAsync(Guid loteId);
+        Task<TransaccionKardex?> ObtenerMovimientoInicialPorLoteAsync(Guid loteId);
         Task GuardarCambiosAsync();
     }
 }

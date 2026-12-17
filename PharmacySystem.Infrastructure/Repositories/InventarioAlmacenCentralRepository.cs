@@ -57,5 +57,11 @@ namespace PharmacySystem.Infrastructure.Repositories
                    .ThenInclude(l => l.Producto)
                .FirstOrDefaultAsync(i => i.Id == id);
         }
+
+        public async Task<InventarioAlmacenCentral?> ObtenerPorLoteIdAsync(Guid loteId)
+        {
+            return await _context.InventariosAlmacenCentral
+                .FirstOrDefaultAsync(i => i.LoteId == loteId);
+        }
     }
 }

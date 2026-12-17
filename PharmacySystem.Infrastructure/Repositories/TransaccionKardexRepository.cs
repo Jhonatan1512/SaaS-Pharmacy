@@ -39,5 +39,24 @@ namespace PharmacySystem.Infrastructure.Repositories
                 .OrderBy(k => k.Fecha)
                 .ToListAsync();
         }
+
+        public async Task<bool> TieneMovimientosPosterioresAlIngresoAsync(Guid loteId)
+        {
+            var totalMovimientos = await _context.TransaccionesKardex
+                .CountAsync(k => k.LoteId == loteId);
+
+            if (totalMovimientos > 1) return true;
+
+            return await _context.TransaccionesKardex
+                .AnyAsync(k => k.LoteId == loteId && (!k.EsAlmacenCentral || k.SedeId != null));
+        }
+
+        public async Task<TransaccionKardex?> ObtenerMovimientoInicialPorLoteAsync(Guid loteId)
+        {
+            return await _context.TransaccionesKardex
+                .Where(k => k.LoteId == loteId)
+                .OrderBy(k => k.Fecha) 
+                .FirstOrDefaultAsync();
+        }
     }
 }

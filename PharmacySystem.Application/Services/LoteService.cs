@@ -15,10 +15,15 @@ namespace PharmacySystem.Application.Services
     {
         private readonly ILoteRepository _loteRepository;
         private readonly IProductoRepository _productoRepository;
-        public LoteService(ILoteRepository loteRepository, IProductoRepository productoRepository)
+        private readonly ITransaccionKardexRepository _kardexRepository;
+        private readonly IInventarioAlmacenCentralRepository _inventarioCentralRepository;
+        public LoteService(ILoteRepository loteRepository, IProductoRepository productoRepository, ITransaccionKardexRepository kardexRepository, 
+            IInventarioAlmacenCentralRepository inventarioCentralRepository)
         {
             _loteRepository = loteRepository;
             _productoRepository = productoRepository;
+            _kardexRepository = kardexRepository;
+            _inventarioCentralRepository = inventarioCentralRepository;
         }
 
         public async Task ActualizarLoteAsync(Guid id, actualizarLoteDto dto)
@@ -27,7 +32,7 @@ namespace PharmacySystem.Application.Services
             if (loteExiste == null)
                 throw new KeyNotFoundException("Registro de lote no encontrado.");
 
-            // Determinar los valores objetivo para evaluar duplicidad
+            // Determinar valores objetivo para evaluar duplicidad
             var productoIdObjetivo = dto.ProductoId ?? loteExiste.ProductoId;
 
             if (dto.CodigoLote != null)
@@ -36,17 +41,70 @@ namespace PharmacySystem.Application.Services
             }
             var codigoLoteObjetivo = dto.CodigoLote ?? loteExiste.CodigoLote;
 
-            // Validar duplicidad excluyendo el propio ID que se está actualizando
             if (await _loteRepository.ExisteCodigoLoteEnOtroRegistroAsync(productoIdObjetivo, codigoLoteObjetivo, id))
             {
-                throw new InvalidOperationException($"El producto ya cuenta con otro lote registrado bajo el código '{codigoLoteObjetivo}'.");
+                throw new InvalidOperationException(
+                    $"El producto ya cuenta con otro lote registrado bajo el código '{codigoLoteObjetivo}'.");
             }
 
-            // Copiar únicamente los valores enviadas en el DTO a la entidad
+            // Verificar si intentan modificar campos que afectan Inventario / Kardex
+            bool cambiaCantidad = dto.CantidadInicialUnidades.HasValue
+                && dto.CantidadInicialUnidades.Value != loteExiste.CantidadInicialUnidades;
+
+            bool cambiaCosto = dto.PrecioCostoUnitario.HasValue
+                && dto.PrecioCostoUnitario.Value != loteExiste.PrecioCostoUnitario;
+
+            if (cambiaCantidad || cambiaCosto)
+            {
+                bool tieneMovimientosPosteriores = await _kardexRepository.TieneMovimientosPosterioresAlIngresoAsync(id);
+                if (tieneMovimientosPosteriores)
+                {
+                    throw new InvalidOperationException(
+                        "No se puede modificar la cantidad inicial ni el costo porque el lote ya fue derivado a una sede o cuenta con movimientos posteriores en el Kardex.");
+                }
+            }
+
+            // Guardar referencia del delta de cantidad antes de aplicar dto.Adapt(...)
+            int diferenciaCantidad = cambiaCantidad
+                ? dto.CantidadInicialUnidades!.Value - loteExiste.CantidadInicialUnidades
+                : 0;
+
+            // Actualizar entidad Lote en memoria (ChangeTracker)
             dto.Adapt(loteExiste);
 
-            // Persistir cambios en la base de datos via ChangeTracker
-            await _loteRepository.ActualizarloteAsync(loteExiste);
+            // Actualizar InventarioAlmacenCentral y TransaccionKardex
+            if (cambiaCantidad || cambiaCosto)
+            {
+                if (cambiaCantidad)
+                {
+                    var inventarioCentral = await _inventarioCentralRepository.ObtenerPorLoteIdAsync(id);
+                    if (inventarioCentral != null)
+                    {
+                        inventarioCentral.StockFisicoUnidades += diferenciaCantidad;
+                        if (inventarioCentral.StockFisicoUnidades < 0)
+                            throw new InvalidOperationException("El stock físico en almacén central no puede ser negativo.");
+
+                        inventarioCentral.FechaUltimaActualizacion = DateTime.Now;
+                    }
+                }
+
+                var movimientoInicial = await _kardexRepository.ObtenerMovimientoInicialPorLoteAsync(id);
+                if (movimientoInicial != null)
+                {
+                    if (cambiaCantidad)
+                    {
+                        movimientoInicial.CantidadUnidades = dto.CantidadInicialUnidades!.Value;
+                        movimientoInicial.StockNuevoUnidades = movimientoInicial.StockAnteriorUnidades + dto.CantidadInicialUnidades!.Value;
+                    }
+
+                    if (cambiaCosto)
+                    {
+                        movimientoInicial.PrecioCostoUnitario = dto.PrecioCostoUnitario!.Value;
+                    }
+                }
+            }
+
+            await _inventarioCentralRepository.GuardarCambiosAsync();
         }
 
         public async Task<IEnumerable<GetLoteDto>> GetLoteAsync()

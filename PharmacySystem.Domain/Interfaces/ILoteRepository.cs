@@ -15,5 +15,6 @@ namespace PharmacySystem.Domain.Interfaces
         Task<Lote?> ObtenerLotePorIAsync(Guid id);
         Task ActualizarloteAsync(Lote lote);
         Task<bool> ExisteCodigoLoteEnOtroRegistroAsync(Guid productoId, string codigoLote, Guid loteIdActual);
+        Task<bool> TieneDerivacionesASedesAsync(Guid id);
     }
 }

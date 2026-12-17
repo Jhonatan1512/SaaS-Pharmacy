@@ -53,5 +53,11 @@ namespace PharmacySystem.Infrastructure.Repositories
                 .Include(l => l.Producto)
                 .ToListAsync();
         }
+
+        public async Task<bool> TieneDerivacionesASedesAsync(Guid id)
+        {
+            return await _context.InventarioSedes
+                .AnyAsync(i => i.LoteId == id);
+        }
     }
 }

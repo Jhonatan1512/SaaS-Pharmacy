@@ -13,6 +13,7 @@ namespace PharmacySystem.Domain.Interfaces
         Task<List<InventarioAlmacenCentral>> ObtenerActivosParaAlertasAsync();
         Task<List<InventarioAlmacenCentral>> ObtenerTodosLosActivosAsync();
         Task<InventarioAlmacenCentral?> ObtenerDetalleRegistroPorIdAsync(Guid id);
+        Task<InventarioAlmacenCentral?> ObtenerPorLoteIdAsync(Guid loteId);
         Task GuardarCambiosAsync();
     }
 }
