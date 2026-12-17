@@ -15,6 +15,7 @@ namespace PharmacySystem.Application.DTOs
         public DateTime FechaVencimiento { get; set; }
         public decimal PrecioCostoUnitario { get; set; }
         public DateTime FechaCreacion { get; set; }
+        public int CantidadInicialUnidades { get; set; }
     }
 
     public class actualizarLoteDto
