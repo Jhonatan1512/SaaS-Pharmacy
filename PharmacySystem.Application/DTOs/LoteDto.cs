@@ -24,5 +24,6 @@ namespace PharmacySystem.Application.DTOs
         public string? CodigoLote { get; set; } 
         public DateTime? FechaVencimiento { get; set; }
         public decimal? PrecioCostoUnitario { get; set; }
+        public int? CantidadInicialUnidades { get; set; }
     }
 }
