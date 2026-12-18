@@ -18,7 +18,6 @@ namespace PharmacySystem.Api.Controllers
         }
 
         [HttpPost("crear-cliente")]
-        [Authorize(Roles = "Gerente")]
         public async Task<IActionResult> CrearCliente(ClienteDto dto)
         {
             await _clienteService.CrearAsync(dto);
